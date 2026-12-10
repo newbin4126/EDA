@@ -1,0 +1,143 @@
+Rows 3255, students 943, classes 50
+Missing GPA: 54 rows, 15 students
+Participation counts:
+sessions
+1     17
+2     77
+3    312
+4    537
+Student summary:
+             n  practice_mean  exam_mean  exam_median    exam_sd         q1         q3
+arm                                                                                   
+control    349      31.241643  34.481576    31.718750  22.855899  15.223214  50.000000
+vanilla    282      49.630615  33.949401    31.187996  21.078230  18.638393  48.980655
+augmented  312      66.940438  34.690182    31.770007  23.374933  15.249256  53.619792
+Regression:
+ outcome       arm  estimate     ci_low   ci_high            p  rows  students  clusters     p_holm_4
+practice   vanilla 10.898905   4.184374 17.613436 2.018440e-03  3201       928        50 6.055321e-03
+practice augmented 36.191415  29.935707 42.447123 1.073858e-15  3201       928        50 4.295433e-15
+    exam   vanilla -5.364256 -10.396437 -0.332075 3.717391e-02  3201       928        50 7.434782e-02
+    exam augmented  0.603005  -3.186554  4.392565 7.505027e-01  3201       928        50 7.505027e-01
+Sessions:
+ Session       arm   n      exam  practice
+       1 augmented 287 43.290713 62.891986
+       1   control 314 38.971793 35.350318
+       1   vanilla 251 38.463171 55.577689
+       2 augmented 279 38.957587 64.731183
+       2   control 263 44.590613 40.684411
+       2   vanilla 249 39.269658 44.016064
+       3 augmented 274 33.485401 67.737226
+       3   control 311 31.400054 24.180064
+       3   vanilla 249 28.793507 50.040161
+       4 augmented 259 23.683160 75.135135
+       4   control 282 24.800954 27.234043
+       4   vanilla 237 28.359705 48.185654
+Complete four:
+             n   practice       exam
+arm                                 
+control    167  33.323353  35.059568
+vanilla    177  48.361582  32.715381
+augmented  193  68.762953  35.897535
+
+practice: design rank=27, columns=27
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               practice   R-squared:                       0.367
+Model:                            OLS   Adj. R-squared:                  0.362
+Method:                 Least Squares   F-statistic:                 2.644e+11
+Date:                Thu, 10 Dec 2026   Prob (F-statistic):          2.82e-264
+Time:                        15:25:29   Log-Likelihood:                -14990.
+No. Observations:                3201   AIC:                         3.003e+04
+Df Residuals:                    3174   BIC:                         3.020e+04
+Df Model:                          26                                         
+Covariance Type:              cluster                                         
+=======================================================================================================================
+                                                          coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------------------------------
+Intercept                                             -30.5527      6.539     -4.672      0.000     -43.693     -17.412
+C(arm, Treatment(reference="control"))[T.augmented]    36.1914      3.113     11.626      0.000      29.936      42.447
+C(arm, Treatment(reference="control"))[T.vanilla]      10.8989      3.341      3.262      0.002       4.184      17.613
+C(Year)[T.10]                                          -0.7805      2.986     -0.261      0.795      -6.780       5.219
+C(Year)[T.11]                                           7.4696      2.957      2.526      0.015       1.526      13.413
+C(Session)[T.2]                                        -1.8693      1.991     -0.939      0.352      -5.871       2.132
+C(Session)[T.3]                                        -4.6458      2.957     -1.571      0.123     -10.588       1.296
+C(Session)[T.4]                                        -1.5915      2.798     -0.569      0.572      -7.215       4.032
+C(teacher)[T.teacher_10]                              -27.6034      5.941     -4.646      0.000     -39.543     -15.664
+C(teacher)[T.teacher_11]                               -4.8985      3.603     -1.360      0.180     -12.138       2.341
+C(teacher)[T.teacher_12]                              -16.4757      3.043     -5.414      0.000     -22.591     -10.360
+C(teacher)[T.teacher_13]                              -15.4069      7.338     -2.100      0.041     -30.154      -0.660
+C(teacher)[T.teacher_14]                               -7.5748      5.298     -1.430      0.159     -18.223       3.073
+C(teacher)[T.teacher_15]                              -13.7779      4.131     -3.335      0.002     -22.079      -5.476
+C(teacher)[T.teacher_16]                               -7.0203      5.235     -1.341      0.186     -17.539       3.499
+C(teacher)[T.teacher_17]                              -22.1799      7.345     -3.020      0.004     -36.941      -7.419
+C(teacher)[T.teacher_18]                              -15.9789      7.573     -2.110      0.040     -31.197      -0.761
+C(teacher)[T.teacher_19]                               -1.5364      3.538     -0.434      0.666      -8.647       5.574
+C(teacher)[T.teacher_2]                               -27.8766      5.507     -5.062      0.000     -38.943     -16.810
+C(teacher)[T.teacher_3]                               -27.1081      6.099     -4.444      0.000     -39.365     -14.851
+C(teacher)[T.teacher_4]                                -9.1148      4.485     -2.032      0.048     -18.128      -0.101
+C(teacher)[T.teacher_5]                               -17.0177      5.703     -2.984      0.004     -28.479      -5.557
+C(teacher)[T.teacher_6]                                -3.8627      5.016     -0.770      0.445     -13.943       6.217
+C(teacher)[T.teacher_7]                                 3.4509     10.180      0.339      0.736     -17.006      23.908
+C(teacher)[T.teacher_8]                               -16.9076      5.452     -3.101      0.003     -27.864      -5.951
+C(teacher)[T.teacher_9]                               -10.8204      7.195     -1.504      0.139     -25.279       3.638
+gpa_prev                                               94.1886      7.603     12.388      0.000      78.909     109.468
+==============================================================================
+Omnibus:                       45.948   Durbin-Watson:                   1.671
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               31.430
+Skew:                          -0.120   Prob(JB):                     1.50e-07
+Kurtosis:                       2.578   Cond. No.                         91.2
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (CRV1)
+exam: design rank=27, columns=27
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                   exam   R-squared:                       0.411
+Model:                            OLS   Adj. R-squared:                  0.406
+Method:                 Least Squares   F-statistic:                -1.983e+12
+Date:                Thu, 10 Dec 2026   Prob (F-statistic):               1.00
+Time:                        15:25:29   Log-Likelihood:                -14402.
+No. Observations:                3201   AIC:                         2.886e+04
+Df Residuals:                    3174   BIC:                         2.902e+04
+Df Model:                          26                                         
+Covariance Type:              cluster                                         
+=======================================================================================================================
+                                                          coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------------------------------
+Intercept                                             -84.5231      6.912    -12.228      0.000     -98.414     -70.632
+C(arm, Treatment(reference="control"))[T.augmented]     0.6030      1.886      0.320      0.751      -3.187       4.393
+C(arm, Treatment(reference="control"))[T.vanilla]      -5.3643      2.504     -2.142      0.037     -10.396      -0.332
+C(Year)[T.10]                                           4.2509      2.073      2.051      0.046       0.085       8.417
+C(Year)[T.11]                                          13.8106      2.507      5.508      0.000       8.772      18.849
+C(Session)[T.2]                                        -0.0102      2.098     -0.005      0.996      -4.227       4.206
+C(Session)[T.3]                                        -9.3900      2.495     -3.764      0.000     -14.404      -4.376
+C(Session)[T.4]                                       -15.0003      2.141     -7.005      0.000     -19.303     -10.697
+C(teacher)[T.teacher_10]                                2.0994      6.512      0.322      0.749     -10.987      15.186
+C(teacher)[T.teacher_11]                                8.6174      2.636      3.269      0.002       3.320      13.915
+C(teacher)[T.teacher_12]                              -10.6070      2.378     -4.461      0.000     -15.385      -5.829
+C(teacher)[T.teacher_13]                               -1.3521      4.832     -0.280      0.781     -11.063       8.358
+C(teacher)[T.teacher_14]                               -0.5156      3.740     -0.138      0.891      -8.031       7.000
+C(teacher)[T.teacher_15]                               -1.7691      3.519     -0.503      0.617      -8.841       5.303
+C(teacher)[T.teacher_16]                                7.7452      4.163      1.861      0.069      -0.620      16.110
+C(teacher)[T.teacher_17]                               -4.8290      4.383     -1.102      0.276     -13.638       3.979
+C(teacher)[T.teacher_18]                                3.3324      4.070      0.819      0.417      -4.846      11.511
+C(teacher)[T.teacher_19]                                4.2273      2.558      1.653      0.105      -0.912       9.367
+C(teacher)[T.teacher_2]                               -10.4162      3.571     -2.917      0.005     -17.593      -3.240
+C(teacher)[T.teacher_3]                                 3.8632      4.171      0.926      0.359      -4.520      12.246
+C(teacher)[T.teacher_4]                                 0.9726      3.019      0.322      0.749      -5.095       7.040
+C(teacher)[T.teacher_5]                                -7.0091      3.250     -2.157      0.036     -13.540      -0.479
+C(teacher)[T.teacher_6]                                 0.0323      3.389      0.010      0.992      -6.778       6.842
+C(teacher)[T.teacher_7]                                 9.2428      7.437      1.243      0.220      -5.703      24.189
+C(teacher)[T.teacher_8]                                 8.5235      5.306      1.606      0.115      -2.139      19.186
+C(teacher)[T.teacher_9]                                 7.8167      5.554      1.407      0.166      -3.345      18.978
+gpa_prev                                              147.0373      7.299     20.145      0.000     132.369     161.705
+==============================================================================
+Omnibus:                       38.476   Durbin-Watson:                   1.721
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               39.479
+Skew:                           0.265   Prob(JB):                     2.67e-09
+Kurtosis:                       2.881   Cond. No.                         91.2
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (CRV1)
